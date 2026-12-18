@@ -1,0 +1,13 @@
+PROYECTO: ServicioTecnicoFX (Maven + JavaFX + MySQL) - v2 (Persistencia Completa)
+Paquete base: cl.duoc.serviciotecnico
+
+Novedades en v2:
+- Carga automática de órdenes desde MySQL al iniciar la app (cargarOrdenesDesdeBD).
+- Guardar, actualizar estado y eliminar ahora persisten directamente en MySQL.
+- Cálculo del siguiente folio desde BD (obtenerSiguienteFolio) para evitar claves duplicadas al reiniciar.
+
+Cómo abrir en IntelliJ IDEA:
+1. Descomprime el ZIP.
+2. En IntelliJ: File -> Open -> selecciona la carpeta ServicioTecnicoFX (la que contiene pom.xml).
+3. Asegúrate de tener ejecutado el script SQL en MySQL y las credenciales correctas en ConexionBD.java.
+4. Ejecuta cl.duoc.serviciotecnico.Launcher.

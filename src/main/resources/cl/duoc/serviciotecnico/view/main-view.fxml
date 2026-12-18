@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.serviciotecnico.controller.MainController"
+            prefWidth="1280.0" prefHeight="760.0">
+    <padding>
+        <Insets top="12.0" right="12.0" bottom="12.0" left="12.0"/>
+    </padding>
+
+    <top>
+        <TitledPane text="1. Datos del Cliente y Cabecera de Orden de Servicio" collapsible="false">
+            <content>
+                <GridPane hgap="10.0" vgap="8.0">
+                    <padding><Insets top="8.0" right="8.0" bottom="8.0" left="8.0"/></padding>
+                    <Label text="RUT:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <HBox spacing="5.0" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <TextField fx:id="txtRutNumero" promptText="12345678" prefWidth="115.0"/>
+                        <Label text="-"/>
+                        <TextField fx:id="txtRutDv" promptText="9" prefWidth="36.0"/>
+                        <Button text="Buscar RUT" onAction="#buscarClientePorRut"/>
+                    </HBox>
+                    <Label text="Nombre (máx. 100):" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtNombre" promptText="Nombre completo" prefWidth="240.0" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+                    <Label text="Contacto Pref.:" GridPane.columnIndex="4" GridPane.rowIndex="0"/>
+                    <ComboBox fx:id="cmbTipoContacto" prefWidth="140.0" GridPane.columnIndex="5" GridPane.rowIndex="0"/>
+                    <Label text="Teléfono:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtTelefono" promptText="+56 9 1234 5678" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label text="Correo:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtCorreo" promptText="cliente@correo.cl" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+                    <Label text="Firma:" GridPane.columnIndex="4" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtFirma" promptText="Firma / Iniciales" GridPane.columnIndex="5" GridPane.rowIndex="1"/>
+                    <Label text="Comentarios:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="txtComentariosOrden" promptText="Comentarios generales..." GridPane.columnIndex="1" GridPane.rowIndex="2" GridPane.columnSpan="3"/>
+                    <CheckBox fx:id="chkFirmaConfirmada" text="Firma confirmada" GridPane.columnIndex="4" GridPane.rowIndex="2" GridPane.columnSpan="2"/>
+                </GridPane>
+            </content>
+        </TitledPane>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.42">
+            <BorderPane.margin><Insets top="10.0"/></BorderPane.margin>
+            <items>
+                <ScrollPane fitToWidth="true">
+                    <content>
+                        <VBox spacing="10.0">
+                            <padding><Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/></padding>
+                            <Label text="2. Registro de Equipo para la Orden" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                            <GridPane hgap="8.0" vgap="8.0">
+                                <Label text="Tipo de Equipo:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                <ComboBox fx:id="cmbTipoEquipo" maxWidth="Infinity" onAction="#actualizarCamposEspecificos" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <TextField fx:id="txtCodigo" promptText="EQ-001" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                <Label text="Marca:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                <TextField fx:id="txtMarca" promptText="Marca" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                <Label text="Modelo:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                                <TextField fx:id="txtModelo" promptText="Modelo" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                                <CheckBox fx:id="chkSinSerie" text="Sin Serie (S/N)" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                                <TextField fx:id="txtSerie" promptText="Número de serie" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                                <CheckBox fx:id="chkRevisionActiva" text="Revisión activa ($12.000)" selected="true" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                                <CheckBox fx:id="chkCambioDirecto" text="Cambio directo" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                                <Label text="Costo Base ($):" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                                <TextField fx:id="txtCostoBase" text="0" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                            </GridPane>
+                            <Label text="Especificaciones Técnicas:"/>
+                            <VBox fx:id="panelCamposEspecificos" spacing="8.0" style="-fx-border-color: #cccccc; -fx-border-radius: 4; -fx-background-color: #f9f9f9;">
+                                <padding><Insets top="8.0" right="8.0" bottom="8.0" left="8.0"/></padding>
+                            </VBox>
+                            <Label text="Observaciones (máx. 500 caracteres):"/>
+                            <TextArea fx:id="txtObservaciones" prefRowCount="2" wrapText="true"/>
+                            <Button text="+ Agregar Equipo a la Orden" maxWidth="Infinity" onAction="#agregarEquipoALista" style="-fx-background-color: #1976D2; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <VBox spacing="10.0">
+                    <padding><Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/></padding>
+                    <Label text="3. Equipos en la Orden Actual" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                    <TableView fx:id="tablaEquiposActuales" prefHeight="180.0">
+                        <columns>
+                            <TableColumn fx:id="colEqCodigo" text="Código" prefWidth="90.0"/>
+                            <TableColumn fx:id="colEqTipo" text="Tipo" prefWidth="100.0"/>
+                            <TableColumn fx:id="colEqMarcaModelo" text="Marca / Modelo" prefWidth="180.0"/>
+                            <TableColumn fx:id="colEqSerie" text="Serie" prefWidth="110.0"/>
+                            <TableColumn fx:id="colEqTotal" text="Total ($)" prefWidth="100.0"/>
+                        </columns>
+                    </TableView>
+                    <HBox spacing="10.0" alignment="CENTER_LEFT">
+                        <Button text="Quitar Equipo" onAction="#quitarEquipoSeleccionado"/>
+                        <Label fx:id="lblTotalOrden" text="Total Orden: $0" style="-fx-font-weight: bold; -fx-font-size: 15px; -fx-text-fill: #2E7D32;"/>
+                        <Button text="Guardar Orden" onAction="#guardarOrdenServicio" style="-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <Button text="Limpiar" onAction="#limpiarFormularioCompleto"/>
+                    </HBox>
+                    <Separator/>
+                    <Label text="4. Órdenes de Servicio Registradas" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                    <TextField fx:id="txtBuscarOrden" promptText="Filtrar por Folio, RUT o Cliente..."/>
+                    <TableView fx:id="tablaOrdenes" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colOrdFolio" text="Folio" prefWidth="70.0"/>
+                            <TableColumn fx:id="colOrdCliente" text="Cliente (RUT)" prefWidth="200.0"/>
+                            <TableColumn fx:id="colOrdFecha" text="Fecha Ingreso" prefWidth="130.0"/>
+                            <TableColumn fx:id="colOrdEquipos" text="Equipos" prefWidth="75.0"/>
+                            <TableColumn fx:id="colOrdEstado" text="Estado" prefWidth="110.0"/>
+                            <TableColumn fx:id="colOrdTotal" text="Total ($)" prefWidth="100.0"/>
+                        </columns>
+                    </TableView>
+                    <HBox spacing="10.0" alignment="CENTER_LEFT">
+                        <Label text="Nuevo Estado:"/>
+                        <ComboBox fx:id="cmbNuevoEstado" prefWidth="150.0"/>
+                        <Button text="Actualizar Estado" onAction="#actualizarEstadoOrdenSeleccionada"/>
+                        <Button text="Eliminar Orden" onAction="#eliminarOrdenSeleccionada" style="-fx-background-color: #C62828; -fx-text-fill: white;"/>
+                    </HBox>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+</BorderPane>
